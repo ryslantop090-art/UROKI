@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack app
-        run: unzip -oq ".github/workflows/app (1).zip"
+        run: for f in .github/workflows/*.zip; do unzip -oq "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
